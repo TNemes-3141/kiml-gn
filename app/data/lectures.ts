@@ -125,6 +125,18 @@ export const lectures: Lecture[] = [
     ]
   },
   {
+    title: 'Reinforcement Learning, Q-Learning',
+    icon: 'i-lucide-swords',
+    order: 7,
+    semesterId: 'ws2026',
+    unlockDateTime: new Date('2026-11-26'),
+    materials: [
+      { title: "Flappy Bird-Spielumgebung (Animation)", link: "https://gifyu.com/image/SGl4r"},
+      { title: "Einfluss des Discount-Faktors Gamma (Demo)", link: "https://www.desmos.com/calculator/iuddowpn8s"},
+      { title: "Mitmachübung: Frozen Lake-Game", link: "https://tnemes-3141.github.io/q-learning-demo/"},
+    ]
+  },
+  {
     title: 'Einstieg',
     icon: 'i-lucide-info',
     order: 1,
