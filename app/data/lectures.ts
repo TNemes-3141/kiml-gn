@@ -137,6 +137,17 @@ export const lectures: Lecture[] = [
     ]
   },
   {
+    title: 'Fundamentale Konzepte des ML',
+    icon: 'i-lucide-chart-pie',
+    order: 8,
+    semesterId: 'ws2026',
+    unlockDateTime: new Date('2026-12-03'),
+    materials: [
+      { title: "Installation von Orange Data Mining", link: "https://orangedatamining.com/download/"},
+      { title: "Mitmachübung: Vor- und Nachbereitung eines Datensatzes", link: "https://colab.research.google.com/drive/1UBxYEcDAxBGhA6bmIs_wVVLvnvP-GU1h/"},
+    ]
+  },
+  {
     title: 'Einstieg',
     icon: 'i-lucide-info',
     order: 1,
