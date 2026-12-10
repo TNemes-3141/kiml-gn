@@ -211,111 +211,108 @@ function clearForm() {
       </div>
     </div>
 
-    <!-- Solution area: only show if deadline has NOT passed -->
-    <template v-if="!deadlinePassed">
-      <!-- Solution submission form -->
-      <UPageCard variant="soft">
-        <template #title>
-          Lösung einreichen
-        </template>
-        <template #description>
-          Laden Sie Ihre Lösungsdatei (generierte Vorhersagen) und Ihren Quellcode hoch und drücken Sie "Lösung einreichen".
-        </template>
+    <!-- Solution submission form: only show if deadline has NOT passed -->
+    <UPageCard v-if="!deadlinePassed" variant="soft">
+      <template #title>
+        Lösung einreichen
+      </template>
+      <template #description>
+        Laden Sie Ihre Lösungsdatei (generierte Vorhersagen) und Ihren Quellcode hoch und drücken Sie "Lösung einreichen".
+      </template>
 
-        <UForm :schema="schema" :state="state" class="flex flex-col gap-4" @submit="onSubmit">
-          <UFormField name="solutionFile" label="Lösungsdatei" required>
-            <UFileUpload
-              v-model="state.solutionFile"
-              accept=".csv"
-              label="Lösungsdatei"
-              description="Ausgabe-Vorhersagen Ihrer Lösung (.CSV)"
-              color="secondary"
-            />
-          </UFormField>
-
-          <UFormField name="sourceCodeFile" label="Quellcode" required>
-            <UFileUpload
-              v-model="state.sourceCodeFile"
-              accept=".py,.ipynb"
-              label="Quellcode"
-              description="Der Code, mit dem Sie Ihre Lösung erstellt haben (.PY, .IPYNB)"
-              color="secondary"
-            />
-          </UFormField>
-
-          <UFormField
-            v-if="needsAlias"
-            name="publicAlias"
-            label="Öffentlicher Alias für die Bestenliste"
-            description="(Achtung: Sie können dies nur einmal wählen!)"
-            required
-          >
-            <UInput v-model="state.publicAlias" />
-          </UFormField>
-
-          <div class="flex justify-end gap-2">
-            <UButton label="Zurücksetzen" color="neutral" variant="outline" @click="clearForm" />
-            <UButton type="submit" label="Lösung einreichen" color="neutral" variant="solid" :loading="submitting" />
-          </div>
-        </UForm>
-      </UPageCard>
-
-      <!-- Your solutions table -->
-      <UPageCard variant="soft">
-        <template #title>
-          Ihre Lösungen
-        </template>
-
-        <UTable
-          ref="submissionsTable"
-          v-model:pagination="pagination"
-          :data="submissions"
-          :columns="submissionColumns"
-          :pagination-options="{ getPaginationRowModel: getPaginationRowModel() }"
-        >
-          <template #score-cell="{ row }">
-            <div class="flex justify-end">
-              <span>{{ row.original.score !== null ? row.original.score.toFixed(3) : '-' }}</span>
-            </div>
-          </template>
-          <template #passesBaseline-cell="{ row }">
-            <div class="flex justify-end">
-              <template v-if="row.original.score !== null">
-                <UBadge
-                  v-if="row.original.score >= task.baselineScore"
-                  label="Ja"
-                  color="success"
-                  variant="subtle"
-                />
-                <UBadge
-                  v-else
-                  label="Nein"
-                  color="error"
-                  variant="subtle"
-                />
-              </template>
-              <span v-else>-</span>
-            </div>
-          </template>
-        </UTable>
-
-        <div class="flex justify-end border-t border-neutral-800 pt-4">
-          <UPagination
-            :page="(submissionsTable?.tableApi?.getState().pagination.pageIndex ?? 0) + 1"
-            :items-per-page="submissionsTable?.tableApi?.getState().pagination.pageSize"
-            :total="submissionsTable?.tableApi?.getFilteredRowModel().rows.length ?? 0"
-            @update:page="(p: number) => submissionsTable?.tableApi?.setPageIndex(p - 1)"
-            active-color="neutral"
+      <UForm :schema="schema" :state="state" class="flex flex-col gap-4" @submit="onSubmit">
+        <UFormField name="solutionFile" label="Lösungsdatei" required>
+          <UFileUpload
+            v-model="state.solutionFile"
+            accept=".csv"
+            label="Lösungsdatei"
+            description="Ausgabe-Vorhersagen Ihrer Lösung (.CSV)"
+            color="secondary"
           />
+        </UFormField>
+
+        <UFormField name="sourceCodeFile" label="Quellcode" required>
+          <UFileUpload
+            v-model="state.sourceCodeFile"
+            accept=".py,.ipynb"
+            label="Quellcode"
+            description="Der Code, mit dem Sie Ihre Lösung erstellt haben (.PY, .IPYNB)"
+            color="secondary"
+          />
+        </UFormField>
+
+        <UFormField
+          v-if="needsAlias"
+          name="publicAlias"
+          label="Öffentlicher Alias für die Bestenliste"
+          description="(Achtung: Sie können dies nur einmal wählen!)"
+          required
+        >
+          <UInput v-model="state.publicAlias" />
+        </UFormField>
+
+        <div class="flex justify-end gap-2">
+          <UButton label="Zurücksetzen" color="neutral" variant="outline" @click="clearForm" />
+          <UButton type="submit" label="Lösung einreichen" color="neutral" variant="solid" :loading="submitting" />
         </div>
-      </UPageCard>
-    </template>
+      </UForm>
+    </UPageCard>
 
     <!-- Deadline passed message -->
     <UPageCard v-else variant="soft">
       <p class="text-neutral-400">
         Die Aufgabe ist abgeschlossen; weitere Lösungen können nicht mehr hochgeladen werden.
       </p>
+    </UPageCard>
+
+    <!-- Your solutions table -->
+    <UPageCard variant="soft">
+      <template #title>
+        Ihre Lösungen
+      </template>
+
+      <UTable
+        ref="submissionsTable"
+        v-model:pagination="pagination"
+        :data="submissions"
+        :columns="submissionColumns"
+        :pagination-options="{ getPaginationRowModel: getPaginationRowModel() }"
+      >
+        <template #score-cell="{ row }">
+          <div class="flex justify-end">
+            <span>{{ row.original.score !== null ? row.original.score.toFixed(3) : '-' }}</span>
+          </div>
+        </template>
+        <template #passesBaseline-cell="{ row }">
+          <div class="flex justify-end">
+            <template v-if="row.original.score !== null">
+              <UBadge
+                v-if="row.original.score >= task.baselineScore"
+                label="Ja"
+                color="success"
+                variant="subtle"
+              />
+              <UBadge
+                v-else
+                label="Nein"
+                color="error"
+                variant="subtle"
+              />
+            </template>
+            <span v-else>-</span>
+          </div>
+        </template>
+      </UTable>
+
+      <div class="flex justify-end border-t border-neutral-800 pt-4">
+        <UPagination
+          :page="(submissionsTable?.tableApi?.getState().pagination.pageIndex ?? 0) + 1"
+          :items-per-page="submissionsTable?.tableApi?.getState().pagination.pageSize"
+          :total="submissionsTable?.tableApi?.getFilteredRowModel().rows.length ?? 0"
+          @update:page="(p: number) => submissionsTable?.tableApi?.setPageIndex(p - 1)"
+          active-color="neutral"
+        />
+      </div>
     </UPageCard>
 
     <!-- Leaderboard -->
