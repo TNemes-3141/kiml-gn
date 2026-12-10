@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
 
   // Check 6-month expiry from first login
   if (student.first_login_at) {
-    const firstLogin = new Date(student.first_login_at as string)
+    const firstLogin = parseDbTimestamp(student.first_login_at as string)
     const sixMonthsAgo = new Date()
     sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6)
     if (firstLogin < sixMonthsAgo) {

@@ -24,10 +24,11 @@ export default defineEventHandler(async (event) => {
     return { dailyCount: 0, totalCount: 0 }
   }
 
-  // Count today's submissions
+  // Count today's submissions (day boundaries in the course time zone)
+  const today = currentCourseDayRange()
   const dailyResult = await db.execute({
-    sql: 'SELECT COUNT(*) as count FROM submissions WHERE student_id = ? AND task_id = ? AND date(submitted_at) = date(\'now\')',
-    args: [student.id, taskId]
+    sql: 'SELECT COUNT(*) as count FROM submissions WHERE student_id = ? AND task_id = ? AND submitted_at >= ? AND submitted_at < ?',
+    args: [student.id, taskId, today.start, today.end]
   })
 
   // Count total submissions

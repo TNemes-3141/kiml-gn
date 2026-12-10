@@ -70,18 +70,7 @@ const selectableColumns: TableColumn<Submission>[] = [
     accessorKey: 'submittedAt',
     header: 'Datum und Uhrzeit',
     meta: { class: { th: 'w-full', td: 'w-full' } },
-    cell: ({ row }) => {
-      const val = row.getValue('submittedAt') as string
-      return new Date(val).toLocaleString('de-DE', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      })
-    }
+    cell: ({ row }) => formatDateTime(row.getValue('submittedAt') as string)
   },
   {
     accessorKey: 'score',

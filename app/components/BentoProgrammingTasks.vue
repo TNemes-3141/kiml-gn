@@ -37,7 +37,7 @@ function formatDate(iso: string) {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
-    timeZone: 'Europe/Berlin'
+    timeZone: COURSE_TIME_ZONE
   })
 }
 

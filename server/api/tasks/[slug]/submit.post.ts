@@ -27,16 +27,17 @@ export default defineEventHandler(async (event) => {
   const semesterId = task.semester_id as string
   const taskSerialNum = Number(task.serial_num)
 
-  // Check deadline
-  const deadline = new Date(task.submission_deadline as string)
+  // Check deadline (fails closed: an unparsable deadline throws instead of allowing the submission)
+  const deadline = parseDbTimestamp(task.submission_deadline as string)
   if (new Date() > deadline) {
     throw createError({ statusCode: 400, message: 'Die Abgabefrist ist abgelaufen.' })
   }
 
-  // Check daily limit
+  // Check daily limit (resets at midnight in the course time zone)
+  const today = currentCourseDayRange()
   const dailyResult = await db.execute({
-    sql: 'SELECT COUNT(*) as count FROM submissions WHERE student_id = ? AND task_id = ? AND date(submitted_at) = date(\'now\')',
-    args: [studentId, taskId]
+    sql: 'SELECT COUNT(*) as count FROM submissions WHERE student_id = ? AND task_id = ? AND submitted_at >= ? AND submitted_at < ?',
+    args: [studentId, taskId, today.start, today.end]
   })
   if (Number(dailyResult.rows[0]?.count) >= Number(task.max_daily_submissions)) {
     throw createError({ statusCode: 429, message: 'Tägliches Abgabelimit erreicht.' })

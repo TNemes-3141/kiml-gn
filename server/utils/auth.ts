@@ -34,7 +34,7 @@ export async function resolveStudent(event: H3Event): Promise<AuthStudent | null
 
   // Check 6-month expiry from first login
   if (row.first_login_at) {
-    const firstLogin = new Date(row.first_login_at as string)
+    const firstLogin = parseDbTimestamp(row.first_login_at as string)
     const sixMonthsAgo = new Date()
     sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6)
     if (firstLogin < sixMonthsAgo) {

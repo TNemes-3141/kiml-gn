@@ -19,7 +19,9 @@ export default defineEventHandler(async (event) => {
   return {
     passedCount: Number(passedResult.rows[0]?.count ?? 0),
     passingThreshold: Number(semester?.passing_threshold ?? 0),
-    portfolioDeadline: (semester?.portfolio_submission_deadline as string) ?? null,
+    portfolioDeadline: semester?.portfolio_submission_deadline
+      ? parseDbTimestamp(semester.portfolio_submission_deadline as string).toISOString()
+      : null,
     videoLink: student.portfolioVideoLink
   }
 })
