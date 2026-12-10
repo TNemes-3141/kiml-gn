@@ -148,6 +148,18 @@ export const lectures: Lecture[] = [
     ]
   },
   {
+    title: 'Convolutional Neural Networks',
+    icon: 'i-lucide-scan-eye',
+    order: 9,
+    semesterId: 'ws2026',
+    unlockDateTime: new Date('2026-12-10'),
+    materials: [
+      { title: "Fashion-MNIST Inspektor", link: "https://huggingface.co/datasets/zalando-datasets/fashion_mnist/viewer" },
+      { title: "Mitmachübung: Kernels zum Ausprobieren", link: "https://editor.p5js.org/MaschinenNah/full/PZYCjAsie" },
+      { title: "Mitmachübung: CNN-Explainer", link: "https://poloclub.github.io/cnn-explainer/" },
+    ]
+  },
+  {
     title: 'Einstieg',
     icon: 'i-lucide-info',
     order: 1,
