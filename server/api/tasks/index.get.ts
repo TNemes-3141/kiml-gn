@@ -39,8 +39,8 @@ export default defineEventHandler(async (event) => {
     serialNum: Number(task.serial_num),
     title: task.title as string,
     slug: task.slug as string,
-    unlockTime: task.unlock_time as string,
-    submissionDeadline: task.submission_deadline as string,
+    unlockTime: parseDbTimestamp(task.unlock_time as string).toISOString(),
+    submissionDeadline: parseDbTimestamp(task.submission_deadline as string).toISOString(),
     onlineEditorLink: task.online_editor_link as string,
     status: taskStates[task.id as string] ?? 'NOT_COMPLETED'
   }))

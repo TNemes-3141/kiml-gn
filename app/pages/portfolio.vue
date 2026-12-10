@@ -30,16 +30,7 @@ const hasSubmitted = computed(() => !!data.value?.videoLink)
 const portfolioDeadlineFormatted = computed(() => {
   const dl = data.value?.portfolioDeadline
   if (!dl) return '—'
-  return new Date(dl).toLocaleString('de-DE', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-    timeZoneName: 'short'
-  })
+  return formatDateTime(dl)
 })
 
 const schema = z.object({

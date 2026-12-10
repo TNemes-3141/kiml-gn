@@ -32,22 +32,6 @@ const statusDisplay = computed(() => {
 })
 
 const detailsPath = computed(() => `/tasks/${props.task.slug}`)
-
-function formatDateTime(isoString: string): string {
-  const date = new Date(isoString)
-  const day = String(date.toLocaleString('de-DE', { day: '2-digit', timeZone: 'Europe/Berlin' }))
-  const month = String(date.toLocaleString('de-DE', { month: '2-digit', timeZone: 'Europe/Berlin' }))
-  const year = String(date.toLocaleString('de-DE', { year: 'numeric', timeZone: 'Europe/Berlin' }))
-  const time = date.toLocaleString('de-DE', {
-    hour: 'numeric',
-    minute: '2-digit',
-    second: '2-digit',
-    timeZone: 'Europe/Berlin',
-    hour12: false
-  })
-  const tz = date.toLocaleString('de-DE', { timeZoneName: 'short', timeZone: 'Europe/Berlin' }).split(' ').pop()
-  return `${day}.${month}.${year} ${time} ${tz}`
-}
 </script>
 
 <template>

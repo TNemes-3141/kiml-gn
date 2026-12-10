@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
   const submissions = result.rows.map(row => ({
     id: row.id as string,
     serialNum: Number(row.submission_serial_num),
-    submittedAt: row.submitted_at as string,
+    submittedAt: parseDbTimestamp(row.submitted_at as string).toISOString(),
     score: row.score !== null ? Number(row.score) : null,
     solutionFileName: (row.student_csv_file_key as string).split('/').pop() ?? '',
     sourceCodeFileName: (row.source_code_file_key as string).split('/').pop() ?? ''

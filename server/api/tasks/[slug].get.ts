@@ -22,8 +22,8 @@ export default defineEventHandler(async (event) => {
     title: task.title as string,
     slug: task.slug as string,
     baselineScore: Number(task.baseline_score),
-    unlockTime: task.unlock_time as string,
-    submissionDeadline: task.submission_deadline as string,
+    unlockTime: parseDbTimestamp(task.unlock_time as string).toISOString(),
+    submissionDeadline: parseDbTimestamp(task.submission_deadline as string).toISOString(),
     onlineEditorLink: task.online_editor_link as string,
     maxDailySubmissions: Number(task.max_daily_submissions),
     maxOverallSubmissions: Number(task.max_overall_submissions)
